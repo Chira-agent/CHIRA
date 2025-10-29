@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chira AI Agent</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Web3 Wallet Connection -->
+    <div class="wallet-section">
+        <button id="connectWallet" class="wallet-btn">Connect Wallet</button>
+        <div id="walletInfo" class="wallet-info hidden">
+            <span id="walletAddress"></span>
+            <button id="disconnectWallet" class="disconnect-btn">Disconnect</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section with 3D Character -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="glitch-text" data-text="CHIRAA AI AGENT">CHIRA</h1>
+                <p class="subtitle">Chira AI build full stack in web3, voice, x402 and chat agent</p>
+            </div>
+            
+            <!-- 3D Character Container -->
+            <div id="character-container">
+                <video id="character-video" autoplay loop muted playsinline preload="auto">
+                    <source src="./chira.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            
+            <!-- Social Media Buttons -->
+            <div class="social-buttons">
+                <a href="https://t.me/" target="_blank" class="social-btn telegram-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.99 1.27-5.62 3.72-.53.37-1.01.55-1.44.54-.47-.01-1.38-.27-2.05-.49-.82-.27-1.47-.42-1.42-.88.03-.24.37-.48 1.02-.73 4-1.74 6.68-2.88 8.03-3.44 3.82-1.6 4.61-1.88 5.13-1.89.11 0 .37.03.54.17.14.11.18.26.2.37.01.08.03.29.01.45z"/>
+                    </svg>
+                    Telegram
+                </a>
+                <a href="https://x.com/chiraagent" target="_blank" class="social-btn twitter-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    Twitter
+                </a>
+                <a href="https://doc.chira-ai.com" target="_blank" class="social-btn docs-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    Documentation
+                </a>
+            </div>
+        </section>
+
+        <!-- Token Live Tracker Section -->
+        <section class="token-section">
+            <div class="token-card x402-card">
+                <div class="token-header">
+                    <div class="token-title-group">
+                        <h2 class="token-title">$X402</h2>
+                        <span class="live-indicator">
+                            <span class="pulse-dot"></span>
+                            LIVE
+                        </span>
+                    </div>
+                    <span class="token-badge">BNB</span>
+                </div>
+                
+                <!-- X402Scan Tracker Embed -->
+                <div class="x402scan-container">
+                    <div class="scanner-header">
+                        <h3>X402 Scanner</h3>
+                        <span class="scanner-badge">LIVE </span>
+                    </div>
+                    <div class="scanner-content">
+                        <div class="scanner-stats">
+                            <div class="scanner-item">
+                                <span class="scanner-label">Total Transactions:</span>
+                                <span class="scanner-value" id="totalTxs">0</span>
+                            </div>
+                            <div class="scanner-item">
+                                <span class="scanner-label">Last Block:</span>
+                                <span class="scanner-value" id="lastBlock">0</span>
+                            </div>
+                            <div class="scanner-item">
+                                <span class="scanner-label">Network Status:</span>
+                                <span class="scanner-value status-online" id="networkStatus">🟢 Online</span>
+                            </div>
+                        </div>
+                        <div class="recent-transactions">
+                            <h4>Recent Transactions</h4>
+                            <div id="txList" class="tx-list">
+                                <div class="tx-item">
+                                    <span class="tx-hash">Loading transactions...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                
+                <div class="token-info">
+                    <div class="info-item">
+                        <span class="label">Contract Address:</span>
+                        <span class="value contract-address" id="contractAddress">X402...Loading</span>
+                        <button class="copy-btn" onclick="copyContract()">📋</button>
+                    </div>
+                    <div class="token-links">
+                        <a href="https://x402scan.com/" target="_blank" class="token-link scan-link">
+                            <span class="link-icon">�</span>
+                            <span>X402Scan</span>
+                        </a>
+                        <a href="https://four.meme/" target="_blank" class="token-link pump-link">
+                            <span class="link-icon">🚀</span>
+                            <span>Four</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="last-update">
+                    Last updated: <span id="lastUpdate">--:--:--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terminal Agent Section -->
+        <section class="terminal-section">
+            <div class="terminal-wrapper">
+                <div class="terminal-header">
+                    <span class="terminal-title">AI Agent Terminal</span>
+                    <div class="terminal-controls">
+                        <span class="control-dot red"></span>
+                        <span class="control-dot yellow"></span>
+                        <span class="control-dot green"></span>
+                    </div>
+                </div>
+                
+                <div class="terminal-body">
+                    <div id="terminal-output" class="terminal-output">
+                        <div class="output-line">
+                            <span class="prompt">$</span>
+                            <span class="text">Welcome to Chira AI Agent Terminal</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="prompt">$</span>
+                            <span class="text">Type your message below...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-input-wrapper">
+                        <span class="prompt">$</span>
+                        <input 
+                            type="text" 
+                            id="terminal-input" 
+                            class="terminal-input" 
+                            placeholder="Enter your message..."
+                            autocomplete="off"
+                        >
+                        <button id="send-btn" class="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="feature-card" data-animation="fade-up">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Agent</h3>
+                <p>DeepSeek AI integration for intelligent conversations</p>
+            </div>
+            
+            <div class="feature-card" data-animation="fade-up">
+                <div class="feature-icon">🎙️</div>
+                <h3>Voice Synthesis</h3>
+                <p>Chira for realistic voice responses</p>
+            </div>
+            
+            <div class="feature-card" data-animation="fade-up">
+                <div class="feature-icon">🔗</div>
+                <h3>Web3 Connected</h3>
+                <p>Connect your wallet for blockchain interactions</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Audio Player for Voice Response -->
+    <audio id="audio-player" style="display: none;"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
